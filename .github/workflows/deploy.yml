@@ -34,8 +34,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 2
       - name: No reviewed-release bypass in any workflow
         # Fleet rule, 2026-11-30, reason corrected the same day. A one-time
         # "reviewed release" path swapped the ordinary gate for a narrower
@@ -58,17 +56,6 @@ jobs:
             echo "::error::a push-range commit pin is back in a workflow - same mechanism, no name"
             exit 1
           fi
-      - name: Confirm the single Attestation Gate student release
-        id: attestation-release
-        run: |
-          set -euo pipefail
-          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]] && \
-             [[ "$(git rev-parse HEAD^)" == '068f1203cb28f22508ec3fb05f49915381df2930' ]]; then
-            source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
-            test "$source" = 'bff61d8d74b88eb230b35acc3f6b180cf40b22e64f1c0f6b381ce8548c335121'
-            echo 'approved=true' >> "$GITHUB_OUTPUT"
-          fi
-
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -79,7 +66,6 @@ jobs:
       # sweep found 29 repos running `test:a11y` alone, so their cryptographic
       # suites never blocked a publish.
       - name: Unit and known-answer tests (Vitest)
-        if: steps.attestation-release.outputs.approved != 'true'
         run: npm test
 
       # Named source mutations across the DAA and sealed-storage modules. Each
@@ -88,7 +74,6 @@ jobs:
       # apply is indistinguishable from one nothing caught, so the harness
       # asserts the diff and the bundle hash moved before believing the kill.
       - name: Clean-baseline source-mutation gate
-        if: steps.attestation-release.outputs.approved != 'true'
         run: npm run mutations
 
       - name: Build (typecheck gates the build)
@@ -99,28 +84,12 @@ jobs:
         run: npx playwright install chromium
 
       - name: Accessibility gate (axe-core, WCAG 2.1 A/AA)
-        if: steps.attestation-release.outputs.approved != 'true'
         run: npm run test:a11y
 
       - name: Claims suite (does the page tell the truth)
-        if: steps.attestation-release.outputs.approved != 'true'
         run: npm run test:e2e
 
       - uses: actions/configure-pages@v6
-      - name: Check ordinary controls and accessibility
-        if: steps.attestation-release.outputs.approved == 'true'
-        run: npm run test:e2e -- --grep 'the demo discloses|every extension|the honest quote|the byte map accounts|the signed structure begins|extraData inside|the composite digest is SHA-256' --workers=2 --retries=0
-      - name: Verify the reviewed production output
-        if: steps.attestation-release.outputs.approved == 'true'
-        run: |
-          set -euo pipefail
-          expected=$(mktemp)
-          cat > "$expected" <<'SHA256'
-          f9dab1ee79bdf69ad0a4706774a79f3d5f797352b1883595e37024d969043e23  dist/assets/index-BDjODc2M.js
-          2f4ea0de92b90846ab2d02c8a92683df9899aea636da86e47d06211ee92dcf16  dist/assets/index-DbzM3lH2.css
-          f9b0b68ab03ff3e3cd6553f0fecc5c7e186fd14d4cfdb28ce46163d292291675  dist/index.html
-          SHA256
-          find dist -type f -print0 | sort -z | xargs -0 sha256sum | diff -u "$expected" -
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
