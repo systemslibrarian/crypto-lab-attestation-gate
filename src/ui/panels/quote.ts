@@ -59,7 +59,7 @@ export function renderQuotePanel(root: HTMLElement): void {
           ]),
         ]),
         el('div', {}, [
-          el('span', { class: 'eyebrow' }, ['2 · Attester → relying party']),
+          el('span', { class: 'eyebrow' }, ['2 · Attester → verifier']),
           hexRow(`TPMS_ATTEST (${q.attestBytes.length} bytes, the exact signed message)`, q.attestBytes),
           hexRow('ECDSA P-256 signature over SHA-256 of those bytes', q.signature),
         ]),
@@ -84,9 +84,10 @@ export function renderQuotePanel(root: HTMLElement): void {
       pcrComparison(result.pcrs),
       disclosure('The whole TPMS_ATTEST, field by field', [
         el('p', {}, [
-          'This is the structure a real TPM2_Quote returns. Not a signature over the PCR digest, ' +
-            'and not a signature over “PCR digest and nonce” — over all of this, magic value ' +
-            'first. Everything a relying party is entitled to conclude comes from a field in here.',
+          'The TPM2_Quote signature covers the TPMS_ATTEST bytes shown here, starting with the ' +
+            'magic value. The verifier checks those signed fields using the expected challenge ' +
+            'and trusted attestation-key information. It also replays the separate event log and ' +
+            'checks the reconstructed PCRs against its configured reference values.',
         ]),
         el('p', { class: 'card-lede' }, [
           'One detail that is easy to double-count: TPM2_Quote returns this wrapped in a ' +
@@ -95,20 +96,19 @@ export function renderQuotePanel(root: HTMLElement): void {
         ]),
         byteMap(q.fields, (path) => path === 'magic' || path === 'extraData.buffer'),
       ]),
-      disclosure('The same Evidence as an Entity Attestation Token (RFC 9711 / RFC 10013)', [
+      disclosure('Modeled Entity Attestation Token claims (RFC 9711 / RFC 10013)', [
         el('p', {}, [
           'RATS (RFC 9334) is an architecture and defines no wire format at all — §12 says so in ' +
             'as many words. EAT is one of the formats that fills the gap. The claims below are ' +
             'the same measurements, keyed by integer in CBOR and by name in JSON.',
         ]),
-        callout('What this EAT is, and is not', [
+        callout('Checks on the modeled claims', [
           el('p', {}, [
-            'It is a real RFC 9711 claims-set carrying real RFC 10013 measured components. It is ' +
-              'NOT wrapped in a COSE_Sign1, so the claims-set carries no signature of its own. ' +
-              'That is deliberate: the signature that matters is the TPM’s, over the TPMS_ATTEST, ' +
-              'and this token is bound to it by two equalities the verifier recomputes — ' +
-              'eat_nonce equals extraData byte for byte, and every measured component’s digest ' +
-              'equals the event-log entry it corresponds to. Unbound claims are just claims.',
+            'These are unsigned JSON and CBOR displays of the same teaching claims. The verifier ' +
+              'checks the in-memory eat_nonce against signed extraData and each component digest ' +
+              'against the corresponding event-log digest. Those checks cover those fields. ' +
+              'The verifier does not parse the displayed JSON or CBOR or authenticate the other ' +
+              'claims independently.',
           ]),
         ]),
         el('span', { class: 'field-label' }, [
@@ -141,7 +141,7 @@ export function renderQuotePanel(root: HTMLElement): void {
                 {},
                 [
                   ['Attester', 'The modelled machine and its TPM'],
-                  ['Evidence', 'The signed quote, the event log, and the EAT'],
+                  ['Evidence', 'The signed quote, the event log, and the modeled claims used by the verifier'],
                   ['Verifier', 'The appraisal above, running against a policy'],
                   ['Attestation Result', 'ATTESTED or REJECTED, plus the failure codes'],
                   ['Relying Party', 'Whoever acts on that result — the network gate'],
@@ -168,9 +168,9 @@ export function renderQuotePanel(root: HTMLElement): void {
           'reconstruct the expected register values and compare the digest.',
       ]),
       el('p', { class: 'card-lede' }, [
-        'The relying party goes first: it sends a nonce, so a quote made yesterday cannot answer ' +
-          'today’s question. Then it appraises what comes back against reference values for the ' +
-          'software the machine is supposed to be running.',
+        'In this exercise the relying party starts the challenge. The verifier checks the ' +
+          'response against the expected nonce and its appraisal policy. The relying party uses ' +
+          'the resulting appraisal when it decides whether to grant access.',
       ]),
       el('div', { class: 'btn-row' }, [
         button(

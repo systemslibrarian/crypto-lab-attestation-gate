@@ -25,7 +25,7 @@ analogy to them.
 | Enhanced authorization | TPM 2.0 Part 3 §5.6, §23.2.3, §23.6, §23.7, §23.11, §23.16 | `TPM2_PolicyPCR`, `TPM2_PolicyOR`, `TPM2_PolicyCommandCode` and `TPM2_PolicyAuthorize`, transcribed from the reference implementation's own hashing order, with `PolicyUpdate` pinned to the published TCG EK Credential Profile `authPolicy` constant |
 | Sealed data objects | TPM 2.0 Part 1 §19.4, §19.5, §24.3.3, §24.5.3.2; Part 2 §12.2.4, §12.3.2.4, §12.3.7; Part 3 §12.1, §12.2, §12.7 (Version 185 numbering); 1.83 Part 4 `PrivateToSensitive`, `UnwrapOuter`, `ObjectLoad`, and `CryptValidateKeys` reference code | A `TPM_ALG_KEYEDHASH` `TPMT_PUBLIC`, `unique := H(obfuscate ‖ secret)`, and a private blob built by `KDFa`/AES-128-CFB/outer HMAC over `symIv ‖ encSensitive ‖ Name`; the load model preserves the fixedTPM-parent validation shortcut |
 | Attestation architecture | **RFC 9334** — RATS Architecture (Informational, January 2023) | Attester → Evidence → Verifier → Attestation Result → Relying Party, with Endorsements and Reference Values as separate inputs |
-| Evidence format | **RFC 9711** — Entity Attestation Token (Standards Track, April 2025) | A real claims-set, integer-keyed in CBOR and name-keyed in JSON |
+| Evidence format | **RFC 9711** — Entity Attestation Token (Standards Track, April 2025) | Unsigned views of the modeled claims, integer-keyed in CBOR and name-keyed in JSON |
 | Measurement encoding | **RFC 10013** — EAT Measured Component (Standards Track, July 2026) | The `measured-component` data item, both serializations |
 | CBOR | **RFC 8949** | Hand-rolled deterministic encoder (§4.2.1 core deterministic encoding) |
 
@@ -91,8 +91,9 @@ enforced against someone inspecting the browser bundle.
    TPMs and true only for PCR 0–15.
 2. **Quote & Verify** — the relying party issues a nonce, the attester returns a signed
    `TPMS_ATTEST`, and the verifier appraises it. Every check is shown, passing ones included. Behind
-   disclosures: the whole structure field by field, and the same Evidence as an EAT in CBOR and
-   JSON.
+   disclosures: the signed structure, field by field, and unsigned CBOR and JSON views of the
+   modeled claims. The verifier compares the in-memory nonce and component digests. The relying
+   party uses the appraisal to make its access decision.
 3. **The Magic Value** — hand a restricted attestation key a byte-perfect `TPMS_ATTEST` built
    outside the TPM and watch `TPM2_Sign` answer `TPM_RC_TICKET`. Clear one attribute bit and watch
    the same forgery become both signable and verifiable. The verifier-side magic check is shown as

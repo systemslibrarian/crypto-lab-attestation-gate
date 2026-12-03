@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 import { bls12_381 } from '@noble/curves/bls12-381.js';
 
 /**
@@ -93,6 +94,24 @@ test('the demo discloses its repeatable challenges and bounds its positive verdi
   await page.reload();
   await openTab(page, /Quote & Verify/);
   await expect(challenge).toHaveText(first);
+});
+
+test('the honest quote explains evidence appraisal and unsigned claims', async ({ page }) => {
+  await openTab(page, /Quote & Verify/);
+  const panel = page.locator('#panel-quote');
+
+  await panel.locator('summary').filter({ hasText: 'The whole TPMS_ATTEST' }).click();
+  await expect(panel.getByText(/trusted attestation-key information/)).toBeVisible();
+
+  await panel.locator('summary').filter({ hasText: 'Modeled Entity Attestation Token claims' }).click();
+  await expect(panel.getByText(/does not parse the displayed JSON or CBOR/)).toBeVisible();
+  await expect(panel.getByText(/uses the resulting appraisal/)).toBeVisible();
+
+  const axe = await new AxeBuilder({ page })
+    .include('#panel-quote')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze();
+  expect(axe.violations).toEqual([]);
 });
 
 test('the register strip ends on the values the stepper printed', async ({ page }) => {

@@ -376,7 +376,7 @@ export function verifyEvidence(
           : `PCR ${mismatched.map((p) => p.pcr).join(', ')} differ from the reference values`,
   });
 
-  // ── 11. The EAT is bound to the quote ───────────────────────────────────
+  // ── 11. Compare modeled nonce and measurement fields ────────────────────
   const eatNonceOk = bytesEqual(evidence.eat.input.nonce, attest.extraData);
   add({
     id: 'eat-nonce',
@@ -385,9 +385,8 @@ export function verifyEvidence(
     code: eatNonceOk ? undefined : FAILURE.NONCE_STALE,
     detail: eatNonceOk
       ? 'the claims-set and the signed structure answer the same challenge'
-      : 'the EAT carries a different nonce from the quote, so it is not bound to this signature. ' +
-        'The EAT is not signed here; these two equalities are what make it Evidence rather than ' +
-        'assertions.',
+      : 'the modeled EAT nonce differs from the signed quote’s extraData. The displayed claims ' +
+        'are unsigned.',
   });
 
   const eatMatchesLog =
