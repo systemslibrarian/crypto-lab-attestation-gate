@@ -38,8 +38,11 @@ const TABS: Tab[] = [
 ];
 
 export function mount(root: HTMLElement): void {
+  const reading = document.getElementById('further-reading');
   clear(root);
   root.append(hero(), intro(), scoping(), tabs(), failureReference(), footer());
+  const scripture = root.querySelector(':scope > footer.scripture-footer');
+  if (reading && scripture) scripture.before(reading);
 }
 
 function hero(): HTMLElement {
