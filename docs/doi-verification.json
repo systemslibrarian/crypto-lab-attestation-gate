@@ -1,0 +1,75 @@
+{
+  "checkedUtc": "2026-12-21T13:35:08.537991+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.17487/RFC9334",
+      "crossrefDoi": "10.17487/rfc9334",
+      "title": "Remote ATtestation procedureS (RATS) Architecture",
+      "authors": [
+        "H. Birkholz",
+        "D. Thaler",
+        "M. Richardson",
+        "N. Smith",
+        "W. Pan"
+      ],
+      "year": 2023,
+      "publisher": "RFC Editor",
+      "officialSource": "https://www.rfc-editor.org/info/rfc9334",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC9334",
+      "primaryMetadataSource": "https://www.rfc-editor.org/rfc/rfc9334.txt",
+      "catalogId": "CL27463",
+      "catalogRowAtCheck": 53342,
+      "citation": "H. Birkholz, D. Thaler, M. Richardson, N. Smith, W. Pan. Remote ATtestation procedureS (RATS) Architecture. RFC 9334, 2023."
+    },
+    {
+      "doi": "10.6028/NIST.FIPS.186-5",
+      "crossrefDoi": "10.6028/nist.fips.186-5",
+      "title": "Digital Signature Standard (DSS)",
+      "crossrefTitle": [
+        "Digital Signature Standard (DSS)"
+      ],
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "crossrefAuthors": [
+        {
+          "name": "National Institute of Standards and Technology (US)",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "year": 2023,
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "venue": "FIPS 186-5",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/fips/186-5/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.186-5",
+      "catalogId": "CL11487",
+      "catalogRowAtCheck": 35053,
+      "citation": "National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, 2023."
+    },
+    {
+      "catalogId": "CL18621",
+      "catalogRowAtCheck": 43654,
+      "doi": "10.6028/NIST.FIPS.180-4",
+      "crossrefDoi": "10.6028/nist.fips.180-4",
+      "title": "Secure hash standard",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "year": "2015",
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.180-4",
+      "note": null
+    }
+  ]
+}

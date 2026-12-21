@@ -1,0 +1,26 @@
+[
+  {
+    "doi": "10.17487/RFC9334",
+    "citation": "H. Birkholz, D. Thaler, M. Richardson, N. Smith, W. Pan. Remote ATtestation procedureS (RATS) Architecture. RFC 9334, 2023.",
+    "catalogId": "CL27463",
+    "checkedUtc": "2026-12-21",
+    "label": "Remote attestation architecture",
+    "note": "The architecture and terminology reference for attester, verifier and relying party roles."
+  },
+  {
+    "doi": "10.6028/NIST.FIPS.186-5",
+    "citation": "National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, 2023.",
+    "catalogId": "CL11487",
+    "checkedUtc": "2026-12-21",
+    "label": "Digital signature standard",
+    "note": "The signature standard for the ECDSA component described by the lab."
+  },
+  {
+    "label": "SHA-256 hash function",
+    "citation": "National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015.",
+    "doi": "10.6028/NIST.FIPS.180-4",
+    "catalogId": "CL18621",
+    "checkedUtc": "2026-12-21",
+    "note": "The hash specification for measured-data digests."
+  }
+]
