@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T13:35:08.537991+00:00",
+  "checkedUtc": "2026-12-22T01:30:20.398667+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -70,6 +70,63 @@
       "officialSource": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.180-4",
       "note": null
+    },
+    {
+      "doi": "10.17487/RFC6979",
+      "crossrefDoi": "10.17487/rfc6979",
+      "title": "Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA)",
+      "authors": [
+        "T. Pornin"
+      ],
+      "editors": [],
+      "year": 2013,
+      "publisher": "RFC Editor",
+      "citation": "T. Pornin. Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA). RFC 6979, RFC Editor, 2013.",
+      "officialSource": "https://www.rfc-editor.org/info/rfc6979",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC6979",
+      "catalogId": "CL21398",
+      "checkedUtc": "2026-12-22T01:30:20.398636+00:00",
+      "catalogRowAtCheck": 46198,
+      "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
     }
-  ]
+  ],
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T01:30:20.398665+00:00",
+    "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+    "records": [
+      {
+        "doi": "10.17487/RFC9334",
+        "catalogId": "CL27463",
+        "catalogRowAtCheck": 53342,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "The architecture and terminology reference for attester, verifier and relying party roles."
+      },
+      {
+        "doi": "10.6028/NIST.FIPS.186-5",
+        "catalogId": "CL11487",
+        "catalogRowAtCheck": 35053,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "The signature standard for the ECDSA component described by the lab."
+      },
+      {
+        "doi": "10.6028/NIST.FIPS.180-4",
+        "catalogId": "CL18621",
+        "catalogRowAtCheck": 43654,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "The hash specification for measured-data digests."
+      },
+      {
+        "doi": "10.17487/RFC6979",
+        "catalogId": "CL21398",
+        "catalogRowAtCheck": 46198,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "The deterministic ECDSA procedure used to make the quote-signature bytes reproducible. Read it alongside FIPS 186-5 and the lab’s explicit TPM model; repeatable signatures do not establish hardware-backed key protection."
+      }
+    ]
+  },
+  "enrichmentScope": "Minimum-four current Master Catalog work selection, preferring original construction publications and authoritative specifications for actual components. Published editions and unresolved catalog edition discrepancies disclosed; bibliography-only changes do not confer scientific review credit."
 }

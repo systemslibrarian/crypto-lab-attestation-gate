@@ -338,6 +338,7 @@ Anonymous Membership tab is first opened; no timing result is presented as a sec
 - **Remote attestation architecture.** H. Birkholz, D. Thaler, M. Richardson, N. Smith, W. Pan. Remote ATtestation procedureS (RATS) Architecture. RFC 9334, 2023. [doi:10.17487/RFC9334](https://doi.org/10.17487/RFC9334). The architecture and terminology reference for attester, verifier and relying party roles.
 - **Digital signature standard.** National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, 2023. [doi:10.6028/NIST.FIPS.186-5](https://doi.org/10.6028/NIST.FIPS.186-5). The signature standard for the ECDSA component described by the lab.
 - **SHA-256 hash function.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The hash specification for measured-data digests.
+- **Reproducible ECDSA signing.** T. Pornin. Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA). RFC 6979, RFC Editor, 2013. [doi:10.17487/RFC6979](https://doi.org/10.17487/RFC6979). The deterministic ECDSA procedure used to make the quote-signature bytes reproducible. Read it alongside FIPS 186-5 and the lab’s explicit TPM model; repeatable signatures do not establish hardware-backed key protection.
 
 <!-- END GENERATED FURTHER READING -->
 

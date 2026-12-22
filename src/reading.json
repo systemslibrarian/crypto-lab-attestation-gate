@@ -22,5 +22,13 @@
     "catalogId": "CL18621",
     "checkedUtc": "2026-12-21",
     "note": "The hash specification for measured-data digests."
+  },
+  {
+    "label": "Reproducible ECDSA signing",
+    "citation": "T. Pornin. Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA). RFC 6979, RFC Editor, 2013.",
+    "doi": "10.17487/RFC6979",
+    "catalogId": "CL21398",
+    "checkedUtc": "2026-12-22",
+    "note": "The deterministic ECDSA procedure used to make the quote-signature bytes reproducible. Read it alongside FIPS 186-5 and the lab’s explicit TPM model; repeatable signatures do not establish hardware-backed key protection."
   }
 ]
