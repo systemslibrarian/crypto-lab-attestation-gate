@@ -32,7 +32,7 @@
     "doi": "10.48550/arxiv.1911.05673",
     "catalogId": "CL2767",
     "checkedUtc": "2026-12-23",
-    "note": "Finds secret-dependent timing in elliptic-curve signing on Intel’s firmware TPM and on a Common Criteria certified hardware TPM, then recovers 256-bit ECDSA and ECSchnorr private keys with lattice techniques: how an attestation key leaves the TPM in practice, the stolen-key case of Exhibit 6."
+    "note": "Finds secret-dependent timing in elliptic-curve signing on Intel’s firmware TPM and on a Common Criteria certified hardware TPM, then recovers 256-bit ECDSA and ECSchnorr private keys with lattice techniques: elliptic-curve signing keys taken out of real TPMs, the kind of extraction that leaves an attacker holding a stolen attestation key, as in Exhibit 6."
   },
   {
     "label": "Original Direct Anonymous Attestation paper",
