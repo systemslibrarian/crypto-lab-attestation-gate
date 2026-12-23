@@ -1,6 +1,9 @@
 /**
- * The page: hero, the plain-language on-ramp, the honest-scoping card, eight
- * tabbed acts, the failure-code reference, and the footer.
+ * The page: hero, the plain-language on-ramp, then <main>: the exhibit strip
+ * (the tab list), eight tabbed acts, the honest-scoping card and the
+ * failure-code reference. Further reading, Related demos and the scripture
+ * footer are static in `index.html`, inside `#app`; this shell is placed in
+ * front of them.
  *
  * Panels render lazily on first activation and are `hidden` until then, which
  * is what a reader actually gets. The tablist uses roving `tabindex` with
@@ -9,7 +12,7 @@
 
 import { FAILURE_CODES, FAILURE_TABLE } from '../rats/failures';
 import { QUOTED_PCRS, RUNTIME_MEASUREMENT_PCR } from '../boot/stages';
-import { card, clear, disclosure, el } from './dom';
+import { card, disclosure, el } from './dom';
 import { callout } from './parts';
 import { renderBootPanel } from './panels/boot';
 import { renderQuotePanel } from './panels/quote';
@@ -38,11 +41,8 @@ const TABS: Tab[] = [
 ];
 
 export function mount(root: HTMLElement): void {
-  const reading = document.getElementById('further-reading');
-  clear(root);
-  root.append(hero(), intro(), scoping(), tabs(), failureReference(), footer());
-  const scripture = root.querySelector(':scope > footer.scripture-footer');
-  if (reading && scripture) scripture.before(reading);
+  // In front of Further reading, Related demos and the footer, which index.html already holds.
+  root.prepend(hero(), intro(), tabs());
 }
 
 function hero(): HTMLElement {
@@ -189,7 +189,8 @@ function scoping(): HTMLElement {
 }
 
 function tabs(): HTMLElement {
-  const tablist = el('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Exhibits' });
+  // The exhibit strip: the tab list, one numbered cell per exhibit.
+  const tablist = el('div', { class: 'exhibit-strip', role: 'tablist', 'aria-label': 'Exhibits' });
   const panels: HTMLElement[] = [];
   const buttons: HTMLButtonElement[] = [];
   const rendered = new Set<string>();
@@ -199,14 +200,17 @@ function tabs(): HTMLElement {
       'button',
       {
         type: 'button',
-        class: 'tab-btn',
+        class: 'tab-btn exhibit-strip-item',
         role: 'tab',
         id: `tab-${tab.id}`,
         'aria-controls': `panel-${tab.id}`,
         'aria-selected': String(i === 0),
         tabindex: i === 0 ? '0' : '-1',
       },
-      [el('span', { class: 'tab-num', 'aria-hidden': 'true' }, [String(i + 1)]), tab.label]
+      [
+        el('span', { class: 'exhibit-strip-num', 'aria-hidden': 'true' }, [String(i + 1).padStart(2, '0')]),
+        ` ${tab.label}`,
+      ]
     ) as HTMLButtonElement;
     const panel = el('div', {
       class: 'panel',
@@ -216,7 +220,11 @@ function tabs(): HTMLElement {
       tabindex: '0',
     });
     if (i !== 0) panel.hidden = true;
-    btn.addEventListener('click', () => select(i));
+    btn.addEventListener('click', () => {
+      select(i);
+      // A click also brings the panel's top to just under the sticky top bar (its scroll-margin-top).
+      panels[i].scrollIntoView({ block: 'start' });
+    });
     buttons.push(btn);
     panels.push(panel);
     tablist.appendChild(btn);
@@ -254,7 +262,8 @@ function tabs(): HTMLElement {
   TABS[0].render(panels[0]);
   rendered.add(TABS[0].id);
 
-  return el('main', {}, [tablist, ...panels]);
+  // The scope note and the failure-code reference belong to the exhibits, so they end <main>.
+  return el('main', {}, [tablist, ...panels, scoping(), failureReference()]);
 }
 
 function failureReference(): HTMLElement {
@@ -290,13 +299,5 @@ function failureReference(): HTMLElement {
         ]),
       ]
     ),
-  ]);
-}
-
-function footer(): HTMLElement {
-  return el('footer', { class: 'scripture-footer' }, [
-    el('p', {}, [
-      'So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31',
-    ]),
   ]);
 }

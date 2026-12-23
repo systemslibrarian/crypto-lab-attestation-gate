@@ -309,12 +309,6 @@ path remains small. The lazily rendered DAA panel adds several BLS12-381 pairing
 teaching transcript, not a throughput or hardware-performance benchmark. It runs only when the
 Anonymous Membership tab is first opened; no timing result is presented as a security claim.
 
----
-
-*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## Further reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
@@ -345,3 +339,9 @@ The page and this list share `src/reading.json`. Run `npm run reading:write` in 
 - [Merkle Vault](https://systemslibrarian.github.io/crypto-lab-merkle-vault/)
 
 <!-- END GENERATED RELATED DEMOS -->
+
+---
+
+*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*

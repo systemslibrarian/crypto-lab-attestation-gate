@@ -10,13 +10,13 @@ import type { Page } from '@playwright/test';
  * element and owns no text node.
  *
  * IN THIS LAB the control-boundary half is the live one. `src/style.css`
- * gives every interactive control a real edge — `.btn` and the tab buttons
- * take `--border-strong`, text inputs take it too, and the disclosure and
+ * gives every interactive control a real edge — `.btn` and the exhibit-strip
+ * tabs take `--border-strong`, text inputs take it too, and the disclosure and
  * table wrappers take `--border` — but tokens are discarded by overrides, and
  * that is what this oracle exists to measure rather than trust. Three shapes
- * on this page override or bypass the base rule: `.btn-primary` and an active
- * `.tab-btn` repaint their border the SAME colour as their own accent fill,
- * so neither has an edge of its own and both live or die by fill-vs-surround;
+ * on this page override or bypass the base rule: `.btn-primary` repaints its
+ * border the SAME colour as its own accent fill, so it has no edge of its own
+ * and lives or dies by fill-vs-surround;
  * `.btn[aria-pressed="true"]` does the same on every scenario selector; and
  * `.check[data-state="not-run"]` swaps to a dashed `--border-strong`. This
  * oracle judges each control as painted, at every driven state — including
@@ -499,9 +499,9 @@ export async function auditNonText(page: Page, within = 'body *'): Promise<NonTe
       // delineated by one side only — elsewhere in this fleet that reported
       // 1.12:1 for a selected tab whose entire boundary was a 3px
       // `border-bottom` underline, the ARIA tab pattern's normal delineator.
-      // This lab's tabs happen to paint all four sides today; the per-side
-      // walk is what keeps that an implementation detail rather than a
-      // load-bearing assumption.
+      // This lab's strip tabs paint a top and a left side, and the selected
+      // one a 3px accent bottom; the per-side walk is what judges each of
+      // those edges rather than the top alone.
       //
       // A side also has to be OPAQUE ENOUGH TO PAINT. `border: 1px solid
       // transparent` is a layout spacer, not a delineator — it reserves the

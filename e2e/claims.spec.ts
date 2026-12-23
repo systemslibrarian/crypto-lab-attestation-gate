@@ -1122,13 +1122,13 @@ test('the sealed-storage act is operable by keyboard alone', async ({ page, brow
   // WHICH KEY "TAB" IS depends on the engine, and Safari is the odd one out.
   // With "Press Tab to highlight each item on a webpage" off — its default —
   // WebKit's Tab visits form fields and elements carrying an explicit tabindex
-  // and skips links and plain buttons. Measured on this page: Chromium and
-  // Firefox walk
-  //   skip-link, brand, 2 header links, 2 summaries, #tab-boot, #panel-boot, …
-  // while WebKit's Tab starts at the first summary and never offers the links
-  // or the case buttons at all. Option+Tab is what a Safari reader presses for
-  // the full traversal, and it reproduces that order exactly — verified element
-  // for element against Chromium's.
+  // and skips links and plain buttons. On this page Chromium and Firefox walk
+  //   skip-link, brand, 2 header links, #tab-boot, #panel-boot, …
+  // (the scope card's two summaries now follow the panels, at the end of
+  // <main>), while WebKit's Tab never offers the links or the case buttons at
+  // all. Option+Tab is what a Safari reader presses for the full traversal,
+  // and it reproduces that order exactly — verified element for element
+  // against Chromium's.
   //
   // So the walk below uses the key that performs a full traversal on the engine
   // under test. The page is unchanged by this: the skip link carries

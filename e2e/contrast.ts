@@ -629,7 +629,7 @@ export async function auditContrast(
      *
      * Every `aria-hidden` element on this page is an icon span rendered by the
      * UI helpers: the `.verdict-icon` on each verdict, the `.check-icon` on
-     * each check row, and the `.tab-num` ordinal inside each tab button —
+     * each check row, and the `.exhibit-strip-num` ordinal inside each tab —
      * plus the shared header's two SVG marks, which carry no text. Each glyph
      * duplicates the words directly beside it (the check rows read "PASS —"
      * and "FAIL —" in text, the verdicts spell out ATTESTED or REJECTED), but
