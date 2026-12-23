@@ -88,6 +88,76 @@
       "checkedUtc": "2026-12-22T01:30:20.398636+00:00",
       "catalogRowAtCheck": 46198,
       "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
+    },
+    {
+      "doi": null,
+      "title": "A Bad Dream: Subverting Trusted Platform Module While You Are Sleeping",
+      "authors": [
+        "Seunghun Han",
+        "Wook Shin",
+        "Jun-Hyeok Park",
+        "HyoungChun Kim"
+      ],
+      "year": 2018,
+      "venue": "27th USENIX Security Symposium",
+      "pages": "1229–1246",
+      "catalogId": "CL21683",
+      "citation": "S. Han, W. Shin, J.-H. Park, H. Kim. A Bad Dream: Subverting Trusted Platform Module While You Are Sleeping. 27th USENIX Security Symposium, pp. 1229–1246, 2018.",
+      "officialSource": "https://www.usenix.org/system/files/conference/usenixsecurity18/sec18-han.pdf",
+      "linkLabel": "USENIX Security 2018 paper (PDF)",
+      "noDoiReason": "USENIX publishes its Security Symposium papers open access without DOIs; the link is the publisher's copy.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/W2889518255"
+    },
+    {
+      "doi": "10.1145/3460120.3484532",
+      "title": "On the TOCTOU Problem in Remote Attestation",
+      "authors": [
+        "Ivan De Oliveira Nunes",
+        "Sashidhar Jakkamsetti",
+        "Norrathep Rattanavipanon",
+        "Gene Tsudik"
+      ],
+      "year": 2021,
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS 2021)",
+      "pages": "2921–2936",
+      "catalogId": "ARX-2005.03873v2",
+      "catalogNote": "The catalog row carries the arXiv preprint DOI 10.48550/arxiv.2005.03873; the published CCS version's DOI is cited.",
+      "citation": "I. De Oliveira Nunes, S. Jakkamsetti, N. Rattanavipanon, G. Tsudik. On the TOCTOU Problem in Remote Attestation. ACM SIGSAC Conference on Computer and Communications Security (CCS), pp. 2921–2936, 2021.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3460120.3484532"
+    },
+    {
+      "doi": "10.48550/arxiv.1911.05673",
+      "title": "TPM-FAIL: TPM meets Timing and Lattice Attacks",
+      "authors": [
+        "Daniel Moghimi",
+        "Berk Sunar",
+        "Thomas Eisenbarth",
+        "Nadia Heninger"
+      ],
+      "year": 2019,
+      "venue": "arXiv (published at the 29th USENIX Security Symposium, 2020, which assigns no DOI)",
+      "catalogId": "CL2767",
+      "citation": "D. Moghimi, B. Sunar, T. Eisenbarth, N. Heninger. TPM-FAIL: TPM meets Timing and Lattice Attacks. arXiv:1911.05673, 2019; published at the 29th USENIX Security Symposium, 2020.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.48550/arxiv.1911.05673"
+    },
+    {
+      "doi": "10.1145/1030083.1030103",
+      "title": "Direct Anonymous Attestation",
+      "authors": [
+        "Ernie Brickell",
+        "Jan Camenisch",
+        "Liqun Chen"
+      ],
+      "year": 2004,
+      "venue": "11th ACM Conference on Computer and Communications Security (CCS 2004)",
+      "pages": "132–145",
+      "catalogId": "EP2004-0205",
+      "citation": "E. Brickell, J. Camenisch, L. Chen. Direct Anonymous Attestation. ACM Conference on Computer and Communications Security (CCS), pp. 132–145, 2004.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/1030083.1030103"
     }
   ],
   "catalogSelection": {
@@ -125,6 +195,31 @@
         "catalogReviewStatusAtCheck": "Not reviewed",
         "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
         "selectionReason": "The deterministic ECDSA procedure used to make the quote-signature bytes reproducible. Read it alongside FIPS 186-5 and the lab’s explicit TPM model; repeatable signatures do not establish hardware-backed key protection."
+      },
+      {
+        "doi": null,
+        "catalogId": "CL21683",
+        "identityStatus": "Title, year and first author matched the Master Catalog row and the OpenAlex record on 2026-12-23.",
+        "selectionReason": "Reports two TPM power-management attacks, one through a design flaw in the TPM 2.0 static root of trust for measurement and one through an implementation flaw in tboot, that let an adversary reset and forge the platform configuration registers: the boot registers that Exhibit 1’s reset-authority table says only a TPM Reset restarts, and the values a quote in Exhibits 2 and 4 vouches for.",
+        "officialSource": "https://www.usenix.org/system/files/conference/usenixsecurity18/sec18-han.pdf"
+      },
+      {
+        "doi": "10.1145/3460120.3484532",
+        "catalogId": "ARX-2005.03873v2",
+        "identityStatus": "Title, year and first author matched the Master Catalog row and the OpenAlex record on 2026-12-23.",
+        "selectionReason": "Explains why attestation that checks a device’s software only when the check runs says nothing about the time before or between checks, so malware that erases itself in time goes undetected, and proposes RATA to close that gap on low-end embedded devices: the same gap Exhibit 5 shows for a boot-time TPM quote."
+      },
+      {
+        "doi": "10.48550/arxiv.1911.05673",
+        "catalogId": "CL2767",
+        "identityStatus": "Title, year and first author matched the Master Catalog row and the OpenAlex record on 2026-12-23.",
+        "selectionReason": "Finds secret-dependent timing in elliptic-curve signing on Intel’s firmware TPM and on a Common Criteria certified hardware TPM, then recovers 256-bit ECDSA and ECSchnorr private keys with lattice techniques: how an attestation key leaves the TPM in practice, the stolen-key case of Exhibit 6."
+      },
+      {
+        "doi": "10.1145/1030083.1030103",
+        "catalogId": "EP2004-0205",
+        "identityStatus": "Title, year and first author matched the Master Catalog row and the OpenAlex record on 2026-12-23.",
+        "selectionReason": "The scheme the Trusted Computing Group adopted so a TPM can attest without being identified: a group signature that cannot be opened, pseudonyms that decide when two signatures link, and detection of signatures made with extracted keys once those keys are published. Exhibit 7 runs a later pairing-based scheme with the same basename linking and rogue-list check."
       }
     ]
   },

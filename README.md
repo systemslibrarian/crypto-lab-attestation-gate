@@ -275,22 +275,6 @@ npm run mutations    # named DAA and sealed-storage source mutations; baseline m
 
 Playwright needs a browser once: `npx playwright install chromium`.
 
-## Related Demos
-
-- [Context Ward](https://systemslibrarian.github.io/crypto-lab-context-ward/) — the exhibit this one
-  answers. It shows every integrity check passing honestly while an agent is compromised anyway, and
-  states that role separation assumes a trusted host. This is the answer to that open question, and
-  the demonstration that the answer is narrower than it sounds.
-- [Signed Bytes](https://systemslibrarian.github.io/crypto-lab-signed-bytes/) — a signature binds an
-  exact byte string, never the meaning a parser assigns it. Exhibit 3 is the same principle applied
-  at the signing oracle instead of at the parser.
-- [Chain of Trust](https://systemslibrarian.github.io/crypto-lab-chain-of-trust/) — what it takes for
-  a certificate chain to mean something, which is the layer the trust anchors in Exhibit 6 sit on.
-- [Model Breach](https://systemslibrarian.github.io/crypto-lab-model-breach/) — assumptions drifting
-  from deployment, which is the general form of NEG-1.
-- [Merkle Vault](https://systemslibrarian.github.io/crypto-lab-merkle-vault/) — the other major use
-  of hash accumulation, for comparison with a PCR's linear chain.
-
 ## Build & Verify
 
 Standard primitive implementations are pinned to published vectors where those vectors apply. The
@@ -335,7 +319,13 @@ Anonymous Membership tab is first opened; no timing result is presented as a sec
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **Remote attestation architecture.** H. Birkholz, D. Thaler, M. Richardson, N. Smith, W. Pan. Remote ATtestation procedureS (RATS) Architecture. RFC 9334, 2023. [doi:10.17487/RFC9334](https://doi.org/10.17487/RFC9334). The architecture and terminology reference for attester, verifier and relying party roles.
+- **PCR reset attack on measured boot.** S. Han, W. Shin, J.-H. Park, H. Kim. A Bad Dream: Subverting Trusted Platform Module While You Are Sleeping. 27th USENIX Security Symposium, pp. 1229–1246, 2018. [USENIX Security 2018 paper (PDF)](https://www.usenix.org/system/files/conference/usenixsecurity18/sec18-han.pdf). Reports two TPM power-management attacks, one through a design flaw in the TPM 2.0 static root of trust for measurement and one through an implementation flaw in tboot, that let an adversary reset and forge the platform configuration registers: the boot registers that Exhibit 1’s reset-authority table says only a TPM Reset restarts, and the values a quote in Exhibits 2 and 4 vouches for.
+- **Time-of-check, time-of-use gap in remote attestation.** I. De Oliveira Nunes, S. Jakkamsetti, N. Rattanavipanon, G. Tsudik. On the TOCTOU Problem in Remote Attestation. ACM SIGSAC Conference on Computer and Communications Security (CCS), pp. 2921–2936, 2021. [doi:10.1145/3460120.3484532](https://doi.org/10.1145/3460120.3484532). Explains why attestation that checks a device’s software only when the check runs says nothing about the time before or between checks, so malware that erases itself in time goes undetected, and proposes RATA to close that gap on low-end embedded devices: the same gap Exhibit 5 shows for a boot-time TPM quote.
+- **Timing attack that extracts TPM signing keys.** D. Moghimi, B. Sunar, T. Eisenbarth, N. Heninger. TPM-FAIL: TPM meets Timing and Lattice Attacks. arXiv:1911.05673, 2019; published at the 29th USENIX Security Symposium, 2020. [doi:10.48550/arxiv.1911.05673](https://doi.org/10.48550/arxiv.1911.05673). Finds secret-dependent timing in elliptic-curve signing on Intel’s firmware TPM and on a Common Criteria certified hardware TPM, then recovers 256-bit ECDSA and ECSchnorr private keys with lattice techniques: how an attestation key leaves the TPM in practice, the stolen-key case of Exhibit 6.
+- **Original Direct Anonymous Attestation paper.** E. Brickell, J. Camenisch, L. Chen. Direct Anonymous Attestation. ACM Conference on Computer and Communications Security (CCS), pp. 132–145, 2004. [doi:10.1145/1030083.1030103](https://doi.org/10.1145/1030083.1030103). The scheme the Trusted Computing Group adopted so a TPM can attest without being identified: a group signature that cannot be opened, pseudonyms that decide when two signatures link, and detection of signatures made with extracted keys once those keys are published. Exhibit 7 runs a later pairing-based scheme with the same basename linking and rogue-list check.
 - **Digital signature standard.** National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, 2023. [doi:10.6028/NIST.FIPS.186-5](https://doi.org/10.6028/NIST.FIPS.186-5). The signature standard for the ECDSA component described by the lab.
 - **SHA-256 hash function.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The hash specification for measured-data digests.
 - **Reproducible ECDSA signing.** T. Pornin. Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA). RFC 6979, RFC Editor, 2013. [doi:10.17487/RFC6979](https://doi.org/10.17487/RFC6979). The deterministic ECDSA procedure used to make the quote-signature bytes reproducible. Read it alongside FIPS 186-5 and the lab’s explicit TPM model; repeatable signatures do not establish hardware-backed key protection.
@@ -343,3 +333,15 @@ Anonymous Membership tab is first opened; no timing result is presented as a sec
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Context Ward](https://systemslibrarian.github.io/crypto-lab-context-ward/)
+- [Signed Bytes](https://systemslibrarian.github.io/crypto-lab-signed-bytes/)
+- [Chain of Trust](https://systemslibrarian.github.io/crypto-lab-chain-of-trust/)
+- [Model Breach](https://systemslibrarian.github.io/crypto-lab-model-breach/)
+- [Merkle Vault](https://systemslibrarian.github.io/crypto-lab-merkle-vault/)
+
+<!-- END GENERATED RELATED DEMOS -->
