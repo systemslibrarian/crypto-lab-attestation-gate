@@ -115,7 +115,7 @@ export function renderSignaturePanel(root: HTMLElement): void {
 function act7aDetail(run: ScenarioRun): HTMLElement {
   return card('What stealing the key removes', [
     el('p', { class: 'card-lede' }, [
-      'Act 2a showed a restricted attestation key refusing to sign a hand-built TPMS_ATTEST. ' +
+      'The Magic Value tab showed a restricted attestation key refusing to sign a hand-built TPMS_ATTEST. ' +
         'That refusal is enforced by the TPM. The structure below was built the same way and ' +
         'signed with the same key — because the private scalar is in the attacker’s hands, and ' +
         'plain ECDSA has no opinion about what it is signing.',
@@ -137,7 +137,7 @@ function act7aDetail(run: ScenarioRun): HTMLElement {
           'A real attestation key is created with fixedTPM SET, which means the TPM will never ' +
             'produce a duplicable copy of it. That attribute is not paperwork — it is the only ' +
             'thing standing between "an attacker can use your key" and "an attacker has your ' +
-            'key", and the second is categorically worse because every protection in Act 2a ' +
+            'key", and the second is categorically worse because every protection in the Magic Value tab ' +
             'lives on the TPM’s side of that boundary.',
         ]),
       ],

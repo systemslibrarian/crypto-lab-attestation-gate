@@ -82,7 +82,7 @@ export function renderDaaPanel(root: HTMLElement): void {
   }
 
   clear(root).append(
-    card('Act 8 · Prove membership without sending a universal device identifier', [
+    card('Prove membership without sending a universal device identifier', [
       el('p', { class: 'card-lede' }, [
         'The ordinary quote path identifies one attestation key. This path instead runs the ' +
           'issuer Setup, Join proof, credential issuance, randomized Sign, Verify, Link, ' +
@@ -340,7 +340,7 @@ function limitsAndSources(run: DaaLessonRun): HTMLElement {
         'DAA proves that an issuer-approved member signed these evidence bytes without disclosing ' +
           'a universal AK Name. Appraisal of the PCR digest still proves only the measured state ' +
           'represented by those bytes. It does not prove that unmeasured runtime code is safe, ' +
-          'and it does not repair NEG-1 from Act 6.',
+          'and it does not repair NEG-1 from the Time of Use tab.',
       ]),
     ]),
     disclosure('Sources, assumptions, and deliberately omitted features', [

@@ -209,7 +209,7 @@ export function renderBootPanel(root: HTMLElement): void {
                 [
                   String(RUNTIME_MEASUREMENT_PCR),
                   'NOT QUOTED HERE — runtime measurement',
-                  'Linux IMA’s default (CONFIG_IMA_MEASURE_PCR_IDX, range 8–14). Act 6 is about this omission.',
+                  'Linux IMA’s default (CONFIG_IMA_MEASURE_PCR_IDX, range 8–14). The Time of Use tab is about this omission.',
                 ],
               ].map(([a, b, c]) =>
                 el('tr', {}, [el('td', {}, [el('code', {}, [a])]), el('td', {}, [b]), el('td', {}, [c])])

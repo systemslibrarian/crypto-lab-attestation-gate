@@ -156,7 +156,7 @@ export function renderBreakPanel(root: HTMLElement): void {
     card('The failure codes this exhibit uses', [
       disclosure('Why these names are ours, and what the field actually calls them', [
         el('p', {}, [
-          'There is no standard registry of attestation failure codes. The seven names this ' +
+          'There is no standard registry of attestation failure codes. The eight names this ' +
             'exhibit reports are its own vocabulary, chosen so each failure has a name you can ' +
             'point at. Real implementations express the same conditions as raw TPM response codes ' +
             'or as free-text validation errors, and every code in this lab carries its real-world ' +

@@ -560,7 +560,7 @@ export function renderSealedPanel(root: HTMLElement): void {
     ]),
     card('What this act adds to the one before it', [
       el('p', { class: 'card-lede' }, [
-        'Act 6 showed a quote that verifies perfectly over a compromised machine, and said the ' +
+        'The Time of Use tab showed a quote that verifies perfectly over a compromised machine, and said the ' +
           'gap is in the measured set rather than in attestation. Sealing has exactly the same ' +
           'scope limit, arriving from the other direction: the TPM will release a secret to a ' +
           'machine whose registers match, and the registers only know what was measured into ' +

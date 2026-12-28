@@ -332,7 +332,7 @@ The Challenge adds:
 - 14 browser tests that run real Python in the page, with an axe check of the finished panel at three widths.
 - `npm run test:challenge-mutations`, which makes 5 deliberate mistakes in the rules, one at a time, and requires a named test to fail for each. The record is `mutation-evidence-challenge.json`.
 
-The GitHub Pages deploy runs all of it and is blocked if any of it fails.
+The GitHub Pages deploy runs all of it except `npm run test:challenge-mutations`, and is blocked if any of it fails.
 
 ## Performance
 

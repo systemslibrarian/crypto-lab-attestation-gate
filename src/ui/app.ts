@@ -182,13 +182,13 @@ function scoping(): HTMLElement {
             `statement about a static quote over PCRs ${QUOTED_PCRS.join(', ')} — not about ` +
             'attestation in general. Runtime measurement architectures exist; Linux IMA extends ' +
             `PCR ${RUNTIME_MEASUREMENT_PCR} for the lifetime of the system, and this exhibit does ` +
-            'not quote it. Act 6 is the evidence fixture.',
+            'not quote it. The Time of Use tab is the evidence fixture.',
         ]),
         el('p', {}, [
           el('strong', {}, ['THREAT-1. ']),
           'The verifier’s trust anchors are an assumption, not a result. Evidence itself never ' +
-            'establishes them, and no amount of appraisal can check them. The fixture in the last ' +
-            'tab verifies completely clean under a hostile anchor.',
+            'establishes them, and no amount of appraisal can check them. The last fixture ' +
+            'in the Whose Signature tab verifies completely clean under a hostile anchor.',
         ]),
       ]),
     ],

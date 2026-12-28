@@ -1,38 +1,38 @@
 {
-  "recordedAt": "2026-12-28T01:28:05.753Z",
+  "recordedAt": "2026-12-28T15:48:47.692Z",
   "testFile": "src/challenge",
   "sourceSha256": "bb6dc8f34936a4f1eda74d245014b4a8ec194bac3fc55b9f8b9fde32261c66a5",
-  "baselineArtifactSha256": "44b9fa02424c09fa4740aa7bb8f6b486964fc33b22f29b927193b241a7671d2a",
-  "restoredArtifactSha256": "44b9fa02424c09fa4740aa7bb8f6b486964fc33b22f29b927193b241a7671d2a",
+  "baselineArtifactSha256": "0ede39f3846f75a188462edeead39625f50eebc82c2e2447765db2809f57e679",
+  "restoredArtifactSha256": "0ede39f3846f75a188462edeead39625f50eebc82c2e2447765db2809f57e679",
   "mutations": [
     {
       "name": "a game with a wrong prediction is won",
       "file": "src/challenge/scenario-game.ts",
-      "artifactSha256": "bc2c2bed1121fc8ebcb64e1fc2312881e45b5aeccac6f1dbd62007e835bde65e",
+      "artifactSha256": "97a436d74afd9f8ea18a2abbaa02c122754567987ecc8a90eda5d3381f2c04e9",
       "failedTest": "is won only when every prediction is right"
     },
     {
       "name": "a wrong prediction counts as right",
       "file": "src/challenge/what-gets-through.ts",
-      "artifactSha256": "9375d61accbc36963e8478ebd6c64c98e901d2e828cfa80be8b30d9ed9c855a1",
+      "artifactSha256": "199b0bae3ad3cc78f57ac38fce4248ba0cd80d6b8d6181463746fdf34a99ab6a",
       "failedTest": "is won in fresh games by keeping the two judges apart, and never by sealing to the reference"
     },
     {
       "name": "an old quote gets today's nonce",
       "file": "src/challenge/what-gets-through.ts",
-      "artifactSha256": "fbe44ccba0197f6327b09ea41e4c2b4e603ef032139e14c5a36a2989a5bdca20",
+      "artifactSha256": "759fb19271802801baee731955259e96161b3e1af346221f4a622e101d3a2d85",
       "failedTest": "reproduces every machine that was worked out by hand, with the real verifier and the sealing model"
     },
     {
       "name": "the secret is always sealed to the reference state",
       "file": "src/challenge/what-gets-through.ts",
-      "artifactSha256": "2cae9f9f0671e994870e975024f4dab8fb06482ce86900116eccfccf949586ce",
+      "artifactSha256": "1e70ad244d60adc4d2b61500e0e61570ee7bdd1cdef91791a03c77b497a7c362",
       "failedTest": "reproduces every machine that was worked out by hand, with the real verifier and the sealing model"
     },
     {
       "name": "the vendor approves whatever is running",
       "file": "src/challenge/what-gets-through.ts",
-      "artifactSha256": "c6f5def5f6825fe0d17386c35501de5dff8da284d61c46515323bc41a4ae1318",
+      "artifactSha256": "43e8282df5d29ced8b2fbf6f0ab3a77bde1406a4ff1a1ec88cad4ec900751a54",
       "failedTest": "reproduces every machine that was worked out by hand, with the real verifier and the sealing model"
     }
   ],

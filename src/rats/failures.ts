@@ -21,7 +21,7 @@ export const FAILURE = {
   ALG_MISMATCH: 'ALG_MISMATCH',
   /**
    * The verifier-side magic backstop from Act 2a. It is listed apart from the
-   * six above because it is NOT the mechanism that stops quote forgery — the
+   * seven above because it is NOT the mechanism that stops quote forgery — the
    * signing-side refusal is. It catches only a forgery careless enough to omit
    * the magic. CVE-2024-29038 is what happens when a verifier drops it, and
    * CVE-2024-29038 is also proof of how little it was carrying: an attacker
@@ -110,7 +110,7 @@ export const FAILURE_TABLE: Record<FailureCode, FailureMeta> = {
     code: FAILURE.NOT_TPM_GENERATED,
     meaning:
       'The signed structure does not begin with TPM_GENERATED_VALUE, so it is not something a TPM ' +
-      'produced. A backstop, not the mechanism — see Act 2a.',
+      'produced. A backstop, not the mechanism. See the Magic Value tab.',
     realWorld:
       'CVE-2024-29038: tpm2_checkquote stopped comparing this field in 4.1-rc0 and was not fixed ' +
       'until 5.5.1 / 5.6.1 / 5.7. go-attestation: "creation attestation was not produced by a TPM".',
