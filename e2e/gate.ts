@@ -281,7 +281,8 @@ export async function boot(page: Page, theme: 'dark'): Promise<void> {
 
   // ── The page really rendered ────────────────────────────────────────────
   await expect(page.locator('main')).toHaveCount(1);
-  await expect(page.locator('.tab-btn')).toHaveCount(8);
+  // Eight acts and the Challenge.
+  await expect(page.locator('.tab-btn')).toHaveCount(9);
   await expect(page.locator('h1')).toHaveCount(1);
   await expect(page.locator('h1')).toHaveText('Attestation Gate');
 
@@ -749,7 +750,8 @@ async function openDisclosure(page: Page, panel: string, index: number): Promise
  *
  *  - EVERY PANEL IS RENDERED LAZILY, so a tab that is never clicked is a panel
  *    that is never even IN the DOM. Each of the eight is activated through its
- *    real tab button and scanned in its own driven states.
+ *    real tab button and scanned in its own driven states. The ninth tab, the
+ *    Challenge, is scanned in `challenge.spec.ts`, after it has run Python.
  *
  *  - EVERY VERDICT TONE, IN EVERY PANEL THAT PRODUCES ONE. The three tones —
  *    pass, reject, and ATTESTED-AND-COMPROMISED — are `color-mix()` fills axe
