@@ -1,0 +1,40 @@
+{
+  "recordedAt": "2026-12-28T01:28:05.753Z",
+  "testFile": "src/challenge",
+  "sourceSha256": "bb6dc8f34936a4f1eda74d245014b4a8ec194bac3fc55b9f8b9fde32261c66a5",
+  "baselineArtifactSha256": "44b9fa02424c09fa4740aa7bb8f6b486964fc33b22f29b927193b241a7671d2a",
+  "restoredArtifactSha256": "44b9fa02424c09fa4740aa7bb8f6b486964fc33b22f29b927193b241a7671d2a",
+  "mutations": [
+    {
+      "name": "a game with a wrong prediction is won",
+      "file": "src/challenge/scenario-game.ts",
+      "artifactSha256": "bc2c2bed1121fc8ebcb64e1fc2312881e45b5aeccac6f1dbd62007e835bde65e",
+      "failedTest": "is won only when every prediction is right"
+    },
+    {
+      "name": "a wrong prediction counts as right",
+      "file": "src/challenge/what-gets-through.ts",
+      "artifactSha256": "9375d61accbc36963e8478ebd6c64c98e901d2e828cfa80be8b30d9ed9c855a1",
+      "failedTest": "is won in fresh games by keeping the two judges apart, and never by sealing to the reference"
+    },
+    {
+      "name": "an old quote gets today's nonce",
+      "file": "src/challenge/what-gets-through.ts",
+      "artifactSha256": "fbe44ccba0197f6327b09ea41e4c2b4e603ef032139e14c5a36a2989a5bdca20",
+      "failedTest": "reproduces every machine that was worked out by hand, with the real verifier and the sealing model"
+    },
+    {
+      "name": "the secret is always sealed to the reference state",
+      "file": "src/challenge/what-gets-through.ts",
+      "artifactSha256": "2cae9f9f0671e994870e975024f4dab8fb06482ce86900116eccfccf949586ce",
+      "failedTest": "reproduces every machine that was worked out by hand, with the real verifier and the sealing model"
+    },
+    {
+      "name": "the vendor approves whatever is running",
+      "file": "src/challenge/what-gets-through.ts",
+      "artifactSha256": "c6f5def5f6825fe0d17386c35501de5dff8da284d61c46515323bc41a4ae1318",
+      "failedTest": "reproduces every machine that was worked out by hand, with the real verifier and the sealing model"
+    }
+  ],
+  "allKilled": true
+}

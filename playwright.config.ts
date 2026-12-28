@@ -6,6 +6,7 @@ import { defineConfig, devices } from '@playwright/test';
  *   - a11y.spec.ts   — the axe WCAG gate, Chromium only (deterministic gate).
  *   - claims.spec.ts — the claims suite: does the page tell the truth?
  *     Run across Chromium, Firefox, WebKit and a mobile viewport.
+ *   - challenge.spec.ts — the Challenge, with real Python in the page. Chromium only.
  *
  * Port 4687 is unique to this lab across the fleet (never the Vite default
  * 4173 — with 170+ labs side by side, a shared port means reuseExistingServer
@@ -28,6 +29,7 @@ export default defineConfig({
       // Dark is the only theme this lab ships.
       use: { ...devices['Desktop Chrome'], colorScheme: 'dark' },
     },
+    { name: 'challenge', testMatch: /challenge\.spec\.ts/, use: { ...devices['Desktop Chrome'], colorScheme: 'dark' } },
     { name: 'claims', testMatch: /claims\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
     { name: 'claims-firefox', testMatch: /claims\.spec\.ts/, use: { ...devices['Desktop Firefox'] } },
     { name: 'claims-webkit', testMatch: /claims\.spec\.ts/, use: { ...devices['Desktop Safari'] } },

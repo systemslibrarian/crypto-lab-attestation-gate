@@ -1,11 +1,11 @@
 /**
  * The page: hero, the plain-language on-ramp, then <main>: the exhibit strip
- * (the tab list), eight tabbed acts, the honest-scoping card and the
+ * (the tab list), eight tabbed acts and the Challenge, the honest-scoping card and the
  * failure-code reference. Further reading, Related demos and the scripture
  * footer are static in `index.html`, inside `#app`; this shell is placed in
  * front of them.
  *
- * Panels render lazily on first activation and are `hidden` until then, which
+ * The acts' panels render lazily on first activation and are `hidden` until then, which
  * is what a reader actually gets. The tablist uses roving `tabindex` with
  * Home/End/Arrow support, and every panel is labelled by its own tab.
  */
@@ -22,6 +22,7 @@ import { renderTimeOfUsePanel } from './panels/timeofuse';
 import { renderSignaturePanel } from './panels/signature';
 import { renderDaaPanel } from './panels/daa';
 import { renderSealedPanel } from './panels/sealed';
+import { mountAttestationGateChallenge } from '../student-challenge';
 
 interface Tab {
   id: string;
@@ -38,11 +39,18 @@ const TABS: Tab[] = [
   { id: 'signature', label: 'Whose Signature', render: renderSignaturePanel },
   { id: 'daa', label: 'Anonymous Membership', render: renderDaaPanel },
   { id: 'sealed', label: 'Sealed Storage', render: renderSealedPanel },
+  // Not lazy: `mount` fills this panel, because its callout stands under the hero on arrival.
+  { id: 'challenge', label: 'Challenge', render: () => {} },
 ];
 
 export function mount(root: HTMLElement): void {
   // In front of Further reading, Related demos and the footer, which index.html already holds.
   root.prepend(hero(), intro(), tabs());
+
+  // The callout, #challenge and shared programs open the Challenge's own tab.
+  const challenge = el('section', { id: 'challenge' });
+  root.querySelector('#panel-challenge')!.append(challenge);
+  mountAttestationGateChallenge(challenge, () => root.querySelector<HTMLElement>('#tab-challenge')!.click());
 }
 
 function hero(): HTMLElement {

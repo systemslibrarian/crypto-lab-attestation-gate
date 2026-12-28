@@ -124,6 +124,31 @@ enforced against someone inspecting the browser bundle.
    sealed to. The last case releases the secret and
    then compromises the machine, which is a statement about what was already handed over rather
    than about the policy.
+9. **Challenge** — write a Python program that predicts which quotes are accepted and which secrets
+   are released.
+
+## Challenge: What Gets Through?
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-attestation-gate/#challenge) lets students write and run Python in the page. It has one exercise, at advanced level.
+
+| The program receives | It must return |
+| --- | --- |
+| eight machines, each with its changed parts, the registers that the quote covers, the quote and log that it sends, and the states to which its secret is bound | a list of eight texts: `"both"`, `"quote only"`, `"secret only"` or `"neither"` |
+
+A game is won only when all answers agree with the lab. The lab computes no outcome before it has the answers. It then boots every machine, lets the verifier of this page appraise the quote, and runs the page's sealed-storage model.
+
+| Program | Predicted wins | Why |
+| --- | --- | --- |
+| The worked solution | every game | It keeps two questions apart: what the quote covers, and in which state the secret was sealed or approved. |
+| The starter, which answers `"neither"` for everything | none | In every game each of the four answers is right for exactly two machines. |
+| A program that takes the reference state as the sealed state | none | In every game some secret was sealed to another state. |
+| The best guess without the facts | 1 in 2,520 | The answers are drawn first, and the 2,520 possible lists are equally likely. |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. Break It, Time of Use and Sealed Storage show one case at a time. The game mixes them, so that the verifier and the TPM judge the same machine.
+
+The rules of the game are in `src/challenge/what-gets-through.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `attestation-gate-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else Its source is in [`python/`](python/), with its own [README](python/README.md).
 
 ## When to Use It
 
@@ -299,6 +324,13 @@ checked protocol equations.
 | `src/acts/sealing.test.ts` | All fifteen named scenarios run to a verdict; the eight required controls asserted as outcomes; the policy proven to bind the selection, the expected digest, the authority and the purpose; branch B proven independent of the state; and every response code the scenarios emit proven to have a row in the act's own reference table |
 | `e2e/claims.spec.ts` | Does the page tell the truth — every printed extension re-derived with OpenSSL's SHA-256, the byte map tiled against the blob it describes, each failure path naming its actual cause, DAA statement hash and pairing recomputed independently, verdict retirement, the NEG-1 / THREAT-1 fixtures, and every policy-digest hash stage on the sealed-storage page re-derived with OpenSSL including both halves of the two-hash `PolicyUpdate` |
 | `e2e/a11y.spec.ts` | Zero axe WCAG 2.1 A/AA violations across every driven state, at desktop and 380px, with arithmetic contrast and non-text contrast oracles axe does not have |
+
+The Challenge adds:
+
+- 11 unit tests: scenarios worked out by hand and run with the lab's own code, the win and lose check, fresh scenarios, and every refused answer.
+- 16 tests of the Python kit, which run with `npm test` and need only Python 3.10 or newer.
+- 14 browser tests that run real Python in the page, with an axe check of the finished panel at three widths.
+- `npm run test:challenge-mutations`, which makes 5 deliberate mistakes in the rules, one at a time, and requires a named test to fail for each. The record is `mutation-evidence-challenge.json`.
 
 The GitHub Pages deploy runs all of it and is blocked if any of it fails.
 

@@ -1143,13 +1143,16 @@ test('the sealed-storage act is operable by keyboard alone', async ({ page, brow
   await expect(page.locator('a.cl-skip-link')).toBeFocused();
 
   // Walk forward until the tablist's active tab takes focus, then drive the
-  // tablist with End — the roving-tabindex contract — to reach the last tab.
+  // tablist with End — the roving-tabindex contract — to reach the last tab,
+  // the Challenge, and one step back to the last exhibit.
   const firstTab = page.getByRole('tab').first();
   for (let i = 0; i < 12 && !(await firstTab.evaluate((el) => el === document.activeElement)); i++) {
     await page.keyboard.press(TAB);
   }
   await expect(firstTab).toBeFocused();
   await page.keyboard.press('End');
+  await expect(page.getByRole('tab', { name: /Challenge/ })).toBeFocused();
+  await page.keyboard.press('ArrowLeft');
   const sealedTab = page.getByRole('tab', { name: /Sealed Storage/ });
   await expect(sealedTab).toHaveAttribute('aria-selected', 'true');
   await expect(sealedTab).toBeFocused();

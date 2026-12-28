@@ -90,30 +90,31 @@ body {
   padding: 0 clamp(0.9rem, 3vw, 2rem);
 }
 
-#app p {
+/* The Challenge panel brings its own text and controls, so these defaults leave it out. */
+#app p:where(:not(#challenge *)) {
   margin: 0 0 0.75rem;
 }
-#app p:last-child {
+#app p:last-child:where(:not(#challenge *)) {
   margin-bottom: 0;
 }
 
-#app a {
+#app a:where(:not(#challenge *)) {
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
-#app a:focus-visible,
-#app button:focus-visible,
-#app summary:focus-visible,
-#app textarea:focus-visible,
-#app input:focus-visible,
-#app [tabindex]:focus-visible {
+#app a:focus-visible:where(:not(#challenge *)),
+#app button:focus-visible:where(:not(#challenge *)),
+#app summary:focus-visible:where(:not(#challenge *)),
+#app textarea:focus-visible:where(:not(#challenge *)),
+#app input:focus-visible:where(:not(#challenge *)),
+#app [tabindex]:focus-visible:where(:not(#challenge *)) {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
   border-radius: 4px;
 }
 
-#app code,
+#app code:where(:not(#challenge *)),
 #app .hex {
   font-family: var(--mono);
   font-size: 0.85em;
@@ -912,6 +913,46 @@ details.disclosure > summary::marker {
     transition: none;
   }
 }
+
+/* The Challenge. The shared panel brings its own stylesheet and reads the --student-* names;
+   they point at this lab's own colours. */
+.cl-hero + .challenge-callout { margin: 1.25rem 0 0; border: 1px solid var(--accent); background: var(--surface); }
+.cl-hero + .challenge-callout a { color: var(--accent); font-weight: 700; }
+#challenge {
+  --student-accent: var(--accent);
+  --student-accent-hover: #ffc970;
+  --student-accent-ink: var(--accent-ink);
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--surface-2);
+  --student-surface: var(--surface);
+  --student-surface-2: var(--surface-2);
+  --student-surface-3: var(--surface-3);
+  --student-border: var(--border-strong);
+  --student-border-strong: #8496b0;
+  --student-text: var(--text);
+  --student-text-dim: var(--text-dim);
+  --student-text-muted: var(--text-muted);
+  --student-neutral: var(--text-muted);
+  --student-neutral-bg: var(--surface-2);
+  --student-ok: var(--ok);
+  --student-ok-bg: #0f2a20;
+  --student-ok-ink: var(--text);
+  --student-warning: var(--alarm-text);
+  --student-warning-bg: #2c2412;
+  --student-alarm: var(--bad);
+  --student-alarm-bg: #331a20;
+  --student-alarm-ink: var(--text);
+  --student-mono: ui-monospace, Menlo, Consolas, monospace;
+  --student-display: system-ui, Arial, sans-serif;
+  scroll-margin-top: 5rem;
+  margin: 1.5rem 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+#challenge details { padding: .8rem 1rem; }
+#challenge #student-trace { max-height: 20rem; overflow-y: auto; }
 
 /* ── The end of the page: Further reading, Related demos, the verse ──── */
 

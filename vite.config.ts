@@ -1,9 +1,16 @@
 import { defineConfig, configDefaults } from 'vitest/config';
+import pyodideAssets from 'crypto-lab-hidden-bit/vite-pyodide';
+import pythonKit from 'crypto-lab-hidden-bit/vite-python-kit';
 
 // base must match the GitHub Pages project subpath:
 // https://systemslibrarian.github.io/crypto-lab-attestation-gate/
 export default defineConfig({
   base: '/crypto-lab-attestation-gate/',
+  worker: { format: 'es' as const },
+  plugins: [
+    pyodideAssets(),
+    pythonKit({ directory: 'python', fileName: 'attestation-gate-python-kit.zip', prefix: 'attestation-gate-python-kit' }),
+  ],
   test: {
     // Colocated unit tests only; keep the Playwright specs in e2e/ out of the
     // Vitest run so they are never collected as unit tests.
